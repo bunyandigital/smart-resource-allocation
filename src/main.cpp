@@ -169,6 +169,38 @@ void task4Knapsack() {
     for (size_t i = 0; i < dp.chosenIds.size() && i < 40; ++i)
         std::cout << dp.chosenIds[i] << (i + 1 < dp.chosenIds.size() ? ", " : "");
     std::cout << "\n";
+
+    // "Dynamic Programming table or an equivalent representation of the solution":
+    // print the final row dp[W][b] (budget axis) and final column dp[w][B]
+    // (weight axis) of the DP table, sampled so the output stays readable.
+    std::cout << "\n--- DP table representation (final row: dp[W][b], budget axis) ---\n";
+    std::cout << "  b (price units):";
+    const int bStep = std::max(1, dp.budgetUnits / 10);
+    for (int b = 0; b <= dp.budgetUnits; b += bStep) std::cout << std::setw(9) << b;
+    std::cout << "\n  profit        :";
+    for (int b = 0; b <= dp.budgetUnits; b += bStep)
+        std::cout << std::setw(9) << std::fixed << std::setprecision(1) << dp.finalRow[b];
+    std::cout << "\n  (last column b=" << dp.budgetUnits << " -> dp[W][B] = "
+              << dp.finalRow[dp.budgetUnits] << ")\n";
+
+    std::cout << "\n--- DP table representation (final column: dp[w][B], weight axis) ---\n";
+    std::cout << "  w (weight units):";
+    const int wStep = std::max(1, dp.capacityUnits / 10);
+    for (int w = 0; w <= dp.capacityUnits; w += wStep) std::cout << std::setw(9) << w;
+    std::cout << "\n  profit         :";
+    for (int w = 0; w <= dp.capacityUnits; w += wStep)
+        std::cout << std::setw(9) << std::fixed << std::setprecision(1) << dp.finalColumn[w];
+    std::cout << "\n  (last row w=" << dp.capacityUnits << " -> dp[W][B] = "
+              << dp.finalColumn[dp.capacityUnits] << ")\n";
+
+    // Sanity: the two representations must agree on the optimal value.
+    std::cout << "\n  representation consistency check: finalRow[B]="
+              << dp.finalRow[dp.budgetUnits] << "  finalColumn[W]="
+              << dp.finalColumn[dp.capacityUnits] << "  reported profit="
+              << dp.maxProfit
+              << "  -> " << ((std::fabs(dp.finalRow[dp.budgetUnits] - dp.maxProfit) < 1e-6 &&
+                             std::fabs(dp.finalColumn[dp.capacityUnits] - dp.maxProfit) < 1e-6)
+                                ? "OK" : "MISMATCH") << "\n";
 }
 
 // ---------------------------------------------------------------- Task 3 & 5
@@ -176,6 +208,12 @@ void writeReport() {
     std::cout << "\n#############################################################\n";
     std::cout << "#  TASK 3 & TASK 5 - COMPLEXITY ANALYSIS (written to REPORT.md)\n";
     std::cout << "#############################################################\n";
+    std::cout << "See REPORT.md for the full written analysis:\n";
+    std::cout << "  1. Merge Sort vs Randomized QuickSort comparison\n";
+    std::cout << "  2. Theoretical vs experimental time complexity\n";
+    std::cout << "  3. Explanation of the implemented selection algorithm (Quickselect)\n";
+    std::cout << "  4. Why Dynamic Programming fits the 0/1 knapsack problem\n";
+    std::cout << "  5. Limitations of the algorithms and possible improvements\n";
 }
 
 } // namespace

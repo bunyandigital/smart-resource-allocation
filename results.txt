@@ -10,7 +10,7 @@
 --- Execution time comparison (milliseconds) ---
 Size        MergeSort(price)  QuickSort(price)  MergeSort(profit) QuickSort(profit) 
 ------------------------------------------------------------------------------------
-100         0.012             0.042             0.012             0.036             
+100         0.013             0.044             0.013             0.038             
            [both algorithms agree: YES]
 
 === Sorted by price (Merge Sort) - first 10 (10 items) ===
@@ -40,44 +40,62 @@ ID    Price       Weight    Priority  Profit
 68    690.00      40.00     3         33.14       
 92    40.00       21.00     5         38.82       
 13    670.00      21.00     3         40.28       
-1000        0.133             0.128             0.149             0.125             
+1000        0.146             0.170             0.158             0.141             
            [both algorithms agree: YES]
-10000       1.635             3.446             1.818             1.417             
+10000       1.865             3.814             1.896             1.600             
            [both algorithms agree: YES]
-100000      19.688            277.655           22.826            17.469            
+100000      21.832            302.316           25.823            19.375            
            [both algorithms agree: YES]
 
 #############################################################
 #  TASK 2 - SELECTION ALGORITHMS (QUICKSELECT)
 #############################################################
 100         kth-cheapest(10th) = 100.00  | median = 465.00  | kth-most-profitable = 363.38
-            times(ms): select=0.002  median=0.003  profit-select=0.001
+            times(ms): select=0.003  median=0.003  profit-select=0.001
             verified vs full sort: kth-cheap=OK  median=OK  kth-profit=OK
-            full sort by price took 0.010 ms  ->  selection is 4.56x faster
+            full sort by price took 0.013 ms  ->  selection is 5.23x faster
 1000        kth-cheapest(10th) = 20.00  | median = 490.00  | kth-most-profitable = 487.05
-            times(ms): select=0.012  median=0.011  profit-select=0.008
+            times(ms): select=0.013  median=0.012  profit-select=0.009
             verified vs full sort: kth-cheap=OK  median=OK  kth-profit=OK
-            full sort by price took 0.111 ms  ->  selection is 9.11x faster
+            full sort by price took 0.120 ms  ->  selection is 9.44x faster
 10000       kth-cheapest(10th) = 10.00  | median = 500.00  | kth-most-profitable = 497.65
-            times(ms): select=0.083  median=0.239  profit-select=0.120
+            times(ms): select=0.093  median=0.265  profit-select=0.145
             verified vs full sort: kth-cheap=OK  median=OK  kth-profit=OK
-            full sort by price took 1.423 ms  ->  selection is 17.14x faster
+            full sort by price took 1.593 ms  ->  selection is 17.06x faster
 100000      kth-cheapest(10th) = 10.00  | median = 500.00  | kth-most-profitable = 499.77
-            times(ms): select=1.777  median=2.180  profit-select=1.018
+            times(ms): select=1.947  median=2.602  profit-select=1.208
             verified vs full sort: kth-cheap=OK  median=OK  kth-profit=OK
-            full sort by price took 21.877 ms  ->  selection is 12.31x faster
+            full sort by price took 22.376 ms  ->  selection is 11.49x faster
 
 #############################################################
 #  TASK 4 - 0/1 KNAPSACK (DYNAMIC PROGRAMMING) vs GREEDY
 #############################################################
 Capacity = 300.00   Budget = 3000.00
 
-DP     : profit=8242.44 weight=298.00 cost=3000.00 items=28  time=51.300 ms
-Greedy : profit=2590.723 weight=14.000 cost=3000.000 items=8  time=0.048 ms
+DP     : profit=8242.44 weight=298.00 cost=3000.00 items=28  time=58.244 ms
+Greedy : profit=2590.723 weight=14.000 cost=3000.000 items=8  time=0.046 ms
 Greedy is 3.182x worse than the optimal DP solution.
 
 Selected product ids (DP): 2, 7, 12, 77, 94, 97, 157, 176, 216, 221, 227, 279, 280, 304, 317, 322, 343, 365, 393, 408, 416, 424, 433, 437, 449, 478, 481, 485
 
+--- DP table representation (final row: dp[W][b], budget axis) ---
+  b (price units):0        30       60       90       120      150      180      210      240      270      300      
+  profit        :0.0      3904.2   4673.0   5346.3   5872.3   6385.0   6849.3   7259.6   7656.6   7951.5   8242.4   
+  (last column b=300 -> dp[W][B] = 8242.4)
+
+--- DP table representation (final column: dp[w][B], weight axis) ---
+  w (weight units):0        30       60       90       120      150      180      210      240      270      300      
+  profit         :0.0      3672.2   4856.4   5725.1   6298.7   6731.2   7098.7   7372.6   7669.0   7946.9   8242.4   
+  (last row w=300 -> dp[W][B] = 8242.4)
+
+  representation consistency check: finalRow[B]=8242.4  finalColumn[W]=8242.4  reported profit=8242.4  -> OK
+
 #############################################################
 #  TASK 3 & TASK 5 - COMPLEXITY ANALYSIS (written to REPORT.md)
 #############################################################
+See REPORT.md for the full written analysis:
+  1. Merge Sort vs Randomized QuickSort comparison
+  2. Theoretical vs experimental time complexity
+  3. Explanation of the implemented selection algorithm (Quickselect)
+  4. Why Dynamic Programming fits the 0/1 knapsack problem
+  5. Limitations of the algorithms and possible improvements

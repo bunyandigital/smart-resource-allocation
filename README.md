@@ -2,44 +2,44 @@
 
 **Algorithm Design & Analysis — Practical Exam** · C++17 · no external dependencies.
 
-Deterministic, reproducible solution to the inventory optimisation problem:
-sorting by price and by expected profit, selection of ranked elements, complexity
-analysis, and exact 0/1 knapsack optimisation under a capacity and a budget.
+Sort an inventory by price and by expected profit, find ranked products fast, and pick the most
+profitable combination under a capacity limit — the classic **0/1 knapsack** — with everything
+deterministic and reproducible (fixed seeds).
 
-## Features
+## What's inside
 
-- **Task 1** — Merge Sort and Randomized QuickSort (function-object comparators), timed on
-  100 / 1,000 / 10,000 / 100,000 products, with automatic cross-verification that both
-  algorithms produce the same key order.
-- **Task 2** — Quickselect for the k-th cheapest product, the median price and the k-th most
-  profitable product, each verified against a full sort.
-- **Task 3** — Divide & conquer analysis, the Merge Sort recurrence `T(n) = 2T(n/2) + Θ(n)`,
-  its solution by the Master Theorem, the expected complexity of Randomized QuickSort, and a
-  theory-vs-experiment comparison.
-- **Task 4** — 0/1 knapsack solved by dynamic programming over integer weight/price units
-  (exact, no floating-point drift) with full solution reconstruction, compared against a
-  greedy density heuristic.
-- **Task 5** — fully commented source, unit tests, and a written report.
+| Task | What it does | File |
+|---|---|---|
+| 1 | **Merge Sort** vs **Randomized QuickSort**, timed at 100 / 1k / 10k / 100k, auto-verified to give the same order | `src/sorting.cpp` |
+| 2 | **Quickselect** → k-th cheapest, median price, k-th most profitable (each checked against a full sort) | `src/selection.cpp` |
+| 3 | Divide & conquer, recurrence `T(n)=2T(n/2)+Θ(n)`, Master Theorem, theory vs experiment | `REPORT.md` §3 |
+| 4 | **0/1 knapsack by DP** over integer units (exact), full solution reconstruction, compared to greedy | `src/knapsack.cpp` |
+| 5 | Report: comparisons, discussion, limitations, improvements | `REPORT.md` |
+
+📄 **[REPORT.md](REPORT.md)** — the full written report (the main deliverable).
+🎤 **[PRESENTATION.md](PRESENTATION.md)** — a 5-minute defence script, slide by slide.
 
 ## Layout
 
 ```
-include/      headers (product, sorting, selection, knapsack, main)
-src/          implementation + experiment driver
-tests/        unit-test suite
-REPORT.md     written analysis: recurrences, complexity, experimental discussion
-results.txt   sample output of a full run
+include/                   headers (product, sorting, selection, knapsack, main)
+src/                       implementation + experiment driver
+tests/test_main.cpp        unit-test suite (all passing)
+.github/workflows/ci.yml   CI: build + test + run on every push
+REPORT.md                  the final technical report
+PRESENTATION.md            how to present it
+results.txt                sample output of a full run
 ```
 
 ## Build & run
 
 ```bash
 cmake -S . -B build && cmake --build build
-./build/main     # experiments -> results.txt
-./build/tests    # unit tests
+./build/main     # runs every experiment (output -> results.txt)
+./build/tests    # runs the unit tests  -> ALL TESTS PASSED
 ```
 
-Or without CMake:
+No CMake? One line each:
 
 ```bash
 g++ -std=c++17 -O2 -Iinclude -o build/main src/main.cpp src/main_entry.cpp \
@@ -48,8 +48,8 @@ g++ -std=c++17 -O2 -Iinclude -o build/tests tests/test_main.cpp \
     src/product.cpp src/sorting.cpp src/selection.cpp src/knapsack.cpp
 ```
 
-## Test suite
+## What the tests cover
 
-`./build/tests` covers: merge/quick agreement, k-th-cheapest at both ends, median,
-k-th-most-profitable, knapsack DP vs exhaustive brute force, capacity and budget
-respect, profit consistency, and greedy-is-never-better-than-DP. All tests pass.
+merge/quick agreement · k-th cheapest at both ends · median (even and odd n) · k-th most profitable ·
+knapsack DP vs **exhaustive brute force** · capacity respected · budget respected · reported profit
+matches the selection · greedy is never better than DP.

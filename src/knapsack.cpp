@@ -50,6 +50,15 @@ KnapsackResult knapsackDP(const std::vector<Product>& items,
     }
 
     res.maxProfit = dp[idx(W, B)];
+    res.capacityUnits = W;
+    res.budgetUnits   = B;
+
+    // Keep an equivalent representation of the solution (last row / column
+    // of the DP table) so it can be displayed without dumping the whole table.
+    res.finalRow.reserve(B + 1);
+    for (int b = 0; b <= B; ++b) res.finalRow.push_back(dp[idx(W, b)]);
+    res.finalColumn.reserve(W + 1);
+    for (int w = 0; w <= W; ++w) res.finalColumn.push_back(dp[idx(w, B)]);
 
     // Traceback: walk the items backwards and rebuild the chosen set.
     int w = W, b = B;
